@@ -19,13 +19,13 @@ return {
     })
 
     local lspservers = require("codeassists.languages.lspservers")
-    local installed_list = {}
+    local services_list = {}
     for _, server in pairs(lspservers) do
-      table.insert(installed_list, server.name)
+        table.insert(services_list, server.name)
     end
 
     require("mason-lspconfig").setup({
-      ensure_installed = installed_list,
+      ensure_installed = services_list,
       automatic_installation = true,
     })
   end,

@@ -10,9 +10,11 @@ return {
 
     local uname = vim.loop.os_uname().sysname
     print(vim.inspect(uname))
-    if uname == "Windows_NT" then
+    if uname == "Windows_NT" then    -- Windows
       vim.g.floaterm_shell = "pwsh"
-    elseif uname == "Linux" then
+    elseif uname == "Linux" then     -- Linux
+      vim.g.floaterm_shell = "fish"
+    elseif uname == "Darwin" then    -- MacOs
       vim.g.floaterm_shell = "fish"
     else 
       vim.g.floaterm_shell = "pwsh"

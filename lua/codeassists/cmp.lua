@@ -29,6 +29,7 @@ return {
       },
       sources = cmp.config.sources({
         { name = 'nvim_lsp' }, -- LSP 补全
+        { name = 'luasnip'},
         { name = 'buffer' }, -- 缓冲区补全
         { name = 'path' }, -- 文件路径补全
       }),

@@ -1,13 +1,18 @@
 -- colorscheme 主题颜色 
 return {
-  -- "sainnhe/gruvbox-material",
-  "neanias/everforest-nvim",
+  "olimorris/onedarkpro.nvim",
 
-  lazy = false, -- make sure we load this during startup if it is your main colorscheme
-  priority = 1000, -- make sure to load this before all the other start plugins
+  priority = 1000, -- 确保在其他插件加载前加载颜色主题
 
   config = function()
-    require("everforest").setup()
-    vim.cmd([[colorscheme everforest]])
+    require("onedarkpro").setup({
+      colors = {}, -- 可自定义颜色
+      options = {
+        transparency = false, -- 是否透明背景
+        terminal_colors = false, -- 终端颜色适配
+        highlight_inactive_windows = false,
+      }
+    })
+    vim.cmd("colorscheme onedark") -- 可选: onedark / onelight / onedark_vivid / onedark_dark
   end
 }
