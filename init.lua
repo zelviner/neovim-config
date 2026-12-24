@@ -1,5 +1,4 @@
-require("core.options")
-require("core.keymaps")
-require("core.api")
+require("core.basic")
+require("core.keymap")
 require("core.lazy")
-
+require("core.api")

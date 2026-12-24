@@ -1,27 +1,41 @@
--- bufferline 顶部分割线，即文件标签页
+-- bufferline 同时显示多buffers
 return {
-  "akinsho/bufferline.nvim",
-  version = "*",
-  dependencies = "nvim-tree/nvim-web-devicons",
+	"akinsho/bufferline.nvim",
+	dependencies = {
+		"nvim-tree/nvim-web-devicons",
+	},
 
-  lazy = false,
+	opts = {
+		options = {
+			-- 与lsp连接
+			diagnostics = "nvim_lsp",
+			diagnostics_indicator = function(_, _, diagnostics_dict, _)
+				local indicator = " "
+				for level, number in pairs(diagnostics_dict) do
+					local symbol
+					if level == "error" then
+						symbol = " "
+					elseif level == "warning" then
+						symbol = " "
+					else
+						symbol = " "
+					end
 
-  config = function()
-    require("bufferline").setup()
-  end,
+					indicator = indicator .. number .. symbol
+				end
+				return indicator
+			end,
+		},
+	},
 
-  keys = {
-    {
-      "<M-l>",
-      ":bnext<CR>",
-      mode = "n",
-      desc = "Next buffer",
-    },
-    {
-      "<M-h>",
-      ":bprevious<CR>",
-      mode = "n",
-      desc = "Previous buffer",
-    }
-  }
+	keys = {
+		-- { "<leader>bh", ":BufferLineCyclePrev<CR>", silent = true },
+		{ "<A-h>", ":BufferLineCyclePrev<CR>", silent = true },
+		-- { "<leader>bl", ":BufferLineCycleNext<CR>", silent = true },
+		{ "<A-l>", ":BufferLineCycleNext<CR>", silent = true },
+		{ "<leader>bp", ":BufferLinePick<CR>", silent = true },
+		{ "<leader>bd", ":bdelete<CR>", silent = true },
+	},
+
+	lazy = false, -- 关闭懒加载
 }
